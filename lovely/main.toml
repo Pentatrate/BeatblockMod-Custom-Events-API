@@ -17,52 +17,11 @@ name = "customEvents"
 [[patches]]
 [patches.pattern]
 target = "obj/GameManager.lua"
-pattern = "Event = {}"
-position = "after"
-payload = "Event.convertToVanilla = {}"
-match_indent = true
-times = 1
-
-[[patches]]
-[patches.pattern]
-target = "obj/GameManager.lua"
 pattern = "findFiles('levelformat/events')"
 position = "after"
-payload = "customEvents = require('customEvents'); customEvents:init(); customEvents:loadEvents(eList)"
+payload = "customEvents = require('customEvents'); customEvents:init();"
 match_indent = true
 times = 1
-
-[[patches]]
-[patches.pattern]
-target = "obj/GameManager.lua"
-pattern = "for i,v in ipairs(eList) do"
-position = "after"
-payload = '''
-	local conf = nil
-	if type(v) == "table" then
-		conf = v
-		v = conf.source
-	end
-'''
-match_indent = true
-times = 1
-
-[[patches]]
-[patches.pattern]
-target = "obj/GameManager.lua"
-pattern = "local eType = ''"
-position = "after"
-payload = '''
-if conf then
-	info.modded = true
-	info.modName = conf.modName
-	info.modId = conf.modId
-	editorDraw = editorDraw or conf.icon
-end
-'''
-match_indent = true
-times = 1
-
 
 ###### unpack custom events before saving #####
 [[patches]]
@@ -91,7 +50,7 @@ times = 1
 target = "obj/LevelManager.lua"
 pattern = "if project.strictLoading then"
 position = "before"
-payload = "if cs.name == 'Editor' then level.events = customEvents.pack(level.events, variant) end"
+payload = "if cs.name == 'Editor' then level.events = customEvents:pack(level.events, variant) end"
 match_indent = true
 times = 1
 
