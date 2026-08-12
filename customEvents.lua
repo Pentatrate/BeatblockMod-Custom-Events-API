@@ -109,6 +109,14 @@ end
 function customEvents.unpack(events, levelVariant) -- unpack custom events into vanilla ones (returns a new array)
 	local unpackingInfo = {}
 	local newEvents = {}
+
+	table.sort(events, function(a, b)
+		if a.time ~= b.time then return a.time < b.time end
+		if a.order ~= b.order then return a.order < b.order end
+		if a.angle ~= b.angle then return a.angle < b.angle end
+		return true
+	end)
+
 	for _,v in ipairs(events) do
 		if not Event.info[v.type] then
 			cs:playbackError("Event '" .. v.type .. "' not found!\n\nMissing mod: '" .. tostring(v.info and v.info.modName or nil) .. "'")
