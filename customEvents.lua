@@ -112,7 +112,7 @@ function customEvents.unpack(events, levelVariant) -- unpack custom events into 
 
 	table.sort(events, function(a, b)
 		if a.time ~= b.time then return a.time < b.time end
-		if a.order ~= b.order then return a.order < b.order end
+		if (a.order or 0) ~= (b.order or 0) then return (a.order or 0) < (b.order or 0) end
 		if a.angle ~= b.angle then return a.angle < b.angle end
 		return false
 	end)
