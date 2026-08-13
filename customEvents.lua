@@ -114,7 +114,7 @@ function customEvents.unpack(events, levelVariant) -- unpack custom events into 
 		if a.time ~= b.time then return a.time < b.time end
 		if a.order ~= b.order then return a.order < b.order end
 		if a.angle ~= b.angle then return a.angle < b.angle end
-		return true
+		return false
 	end)
 
 	for _,v in ipairs(events) do
