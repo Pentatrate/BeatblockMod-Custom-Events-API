@@ -16,7 +16,7 @@ name = "customEvents"
 ##### load custom events #####
 [[patches]]
 [patches.pattern]
-target = "obj/GameManager.lua"
+target = "obj/Event.lua"
 pattern = "findFiles('levelformat/events')"
 position = "after"
 payload = "customEvents = require('customEvents'); customEvents:init();"
@@ -70,9 +70,10 @@ times = 1
 [[patches]]
 [patches.pattern]
 target = "obj/GameManager.lua"
-pattern = "function GameManager:resetLevel()"
+pattern = "function GameManager:resetLevel(fromResume)"
 position = "after"
-payload = "local levelEvents = customEvents.unpack(cs.level.events, cs.variant)"
+payload = '''
+	local levelEvents = customEvents.unpack(cs.level.events, cs.variant)'''
 match_indent = true
 times = 1
 
